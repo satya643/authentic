@@ -1,0 +1,350 @@
+{
+  "info": {
+    "name": "Investment Deal Management Platform",
+    "description": "Complete API collection for the investment deal management platform with multi-role support",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register - Investor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"investor@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"investor\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Investor\"\n}"
+            },
+            "url": {"raw": "http://localhost:5000/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["auth", "register"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Corporate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"corporate@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"corporate\",\n  \"firstName\": \"Alice\",\n  \"lastName\": \"CEO\",\n  \"companyName\": \"TechStartup Inc\"\n}"
+            },
+            "url": {"raw": "http://localhost:5000/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["auth", "register"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Register - Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"admin\",\n  \"firstName\": \"Admin\",\n  \"lastName\": \"User\"\n}"
+            },
+            "url": {"raw": "http://localhost:5000/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["auth", "register"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"investor1@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {"raw": "http://localhost:5000/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["auth", "login"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            },
+            "url": {"raw": "http://localhost:5000/auth/refresh", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["auth", "refresh"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/auth/logout", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["auth", "logout"]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Deals",
+      "item": [
+        {
+          "name": "List All Deals",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:5000/deals?limit=20&offset=0", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["deals"], "query": [{"key": "limit", "value": "20"}, {"key": "offset", "value": "0"}]}
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Deals - By Industry",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:5000/deals?industry=Tech&riskLevel=medium&limit=10", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["deals"], "query": [{"key": "industry", "value": "Tech"}, {"key": "riskLevel", "value": "medium"}, {"key": "limit", "value": "10"}]}
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Deals - By ROI",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:5000/deals?minROI=20&maxROI=40&sortBy=roi&order=desc", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["deals"], "query": [{"key": "minROI", "value": "20"}, {"key": "maxROI", "value": "40"}, {"key": "sortBy", "value": "roi"}, {"key": "order", "value": "desc"}]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get Deal by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:5000/deals/{{dealId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["deals", "{{dealId}}"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recommended Deals",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/deals/recommended?limit=20", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["deals", "recommended"], "query": [{"key": "limit", "value": "20"}]}
+          },
+          "response": []
+        },
+        {
+          "name": "Create Deal (Corporate)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"AI Innovations Ltd\",\n  \"industry\": \"Tech\",\n  \"investmentRequired\": 1000000,\n  \"expectedROI\": 35,\n  \"riskLevel\": \"medium\",\n  \"description\": \"Building next-generation AI solutions for enterprise\",\n  \"minInvestment\": 25000,\n  \"maxInvestment\": 200000,\n  \"targetAmount\": 1000000,\n  \"closingDate\": \"2026-12-31T23:59:59Z\",\n  \"tags\": [\"AI\", \"ML\", \"Enterprise\"]\n}"
+            },
+            "url": {"raw": "http://localhost:5000/deals", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["deals"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Update Deal (Corporate)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedROI\": 40,\n  \"description\": \"Updated description - Strong market demand\"\n}"
+            },
+            "url": {"raw": "http://localhost:5000/deals/{{dealId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["deals", "{{dealId}}"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Deal (Corporate)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/deals/{{dealId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["deals", "{{dealId}}"]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Investments",
+      "item": [
+        {
+          "name": "Express Interest in Deal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50000\n}"
+            },
+            "url": {"raw": "http://localhost:5000/investments/{{dealId}}/interest", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["investments", "{{dealId}}", "interest"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Invest in Deal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50000\n}"
+            },
+            "url": {"raw": "http://localhost:5000/investments/{{dealId}}/invest", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["investments", "{{dealId}}", "invest"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get Deal Investments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/investments/deal/{{dealId}}?limit=10", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["investments", "deal", "{{dealId}}"], "query": [{"key": "limit", "value": "10"}]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Investments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/investments/investor/my-investments?limit=20", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["investments", "investor", "my-investments"], "query": [{"key": "limit", "value": "20"}]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Investor Profile",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/investors/profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["investors", "profile"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Update My Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"riskAppetite\": \"medium\",\n  \"preferredIndustries\": [\"Tech\", \"FinTech\", \"Healthcare\"],\n  \"minBudget\": 10000,\n  \"maxBudget\": 250000\n}"
+            },
+            "url": {"raw": "http://localhost:5000/investors/profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["investors", "profile"]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get Deal Analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/analytics/deals/{{dealId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["analytics", "deals", "{{dealId}}"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get Investment Trends",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/analytics/trends?interval=daily", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["analytics", "trends"], "query": [{"key": "interval", "value": "daily"}]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get Platform Overview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/analytics/overview", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["analytics", "overview"]}
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Utility",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:5000/health", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["health"]}
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User Info",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Authorization", "value": "Bearer {{accessToken}}"}
+            ],
+            "url": {"raw": "http://localhost:5000/me", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["me"]}
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "accessToken", "value": ""},
+    {"key": "refreshToken", "value": ""},
+    {"key": "dealId", "value": ""},
+    {"key": "userId", "value": ""}
+  ]
+}
